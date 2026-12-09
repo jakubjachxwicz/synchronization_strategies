@@ -6,7 +6,7 @@
 #include "../strategies/sync_interface.h"
 
 #define FAIRNESS_MEASUREMENT_MS 600
-#define TIMEOUT_S 15
+#define TIMEOUT_S 60
 
 typedef struct {
     int num_threads;

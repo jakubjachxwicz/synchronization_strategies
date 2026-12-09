@@ -1,0 +1,10 @@
+n,strategy,threads,cs_ns,elapsed_sec,ops_per_sec,fairness,correct
+1,pthread mutex,10,12000,1.8744,53350,0.8903,1
+2,pthread mutex,10,12000,1.8759,53309,0.8962,1
+3,pthread mutex,10,12000,1.8550,53909,0.9068,1
+1,pthread mutex,12,12000,2.1928,54724,0.8435,1
+2,pthread mutex,12,12000,2.2096,54307,0.8597,1
+3,pthread mutex,12,12000,2.1847,54929,0.9142,1
+1,pthread mutex,14,12000,2.5832,54196,0.8637,1
+2,pthread mutex,14,12000,2.5903,54047,0.8346,1
+3,pthread mutex,14,12000,2.6121,53596,0.8444,1
