@@ -4,17 +4,17 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN="$SCRIPT_DIR/../build/main"
 HEADER="n,strategy,threads,cs_ns,elapsed_sec,ops_per_sec,fairness,correct"
-OUT_DIR="$SCRIPT_DIR/high-contention"
+OUT_DIR="$SCRIPT_DIR/example"
 mkdir -p "$OUT_DIR"
 
-for lock in mcs_lock ; do
+for lock in pthread mutex spin_then_park mcs_lock ; do
     OUT="$OUT_DIR/results_${lock}.csv"
     echo "$HEADER" | tee "$OUT"
 
-    for threads in 10 12 14 16 ; do
+    for threads in 2 12 14 16 ; do
         for n in {1..3} ; do
             "$BIN" --lock "$lock" --threads "$threads" \
-                   --iters 15000 --critical 12000 --non_critical 100 \
+                   --iters 100000 --critical 100 --non_critical 10000 \
                 | sed "s/^/$n,/" | tee -a "$OUT"
         done
     done

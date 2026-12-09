@@ -14,7 +14,7 @@ for lock in pthread mutex spin_then_park mcs_lock ; do
     for threads in 2 4 6 8 10 12 14 16 ; do
         for n in {1..10} ; do
             "$BIN" --lock "$lock" --threads "$threads" \
-                   --iters 20000 --critical 12000 --non_critical 100 \
+                   --iters 25000 --critical 12000 --non_critical 100 \
                 | sed "s/^/$n,/" | tee -a "$OUT"
         done
     done
