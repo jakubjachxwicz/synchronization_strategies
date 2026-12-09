@@ -14,7 +14,7 @@ for lock in mcs_lock ; do
     for threads in 10 12 14 16 ; do
         for n in {1..3} ; do
             "$BIN" --lock "$lock" --threads "$threads" \
-                   --iters 10000 --critical 12000 --non_critical 100 \
+                   --iters 15000 --critical 12000 --non_critical 100 \
                 | sed "s/^/$n,/" | tee -a "$OUT"
         done
     done

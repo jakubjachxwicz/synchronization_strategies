@@ -30,12 +30,12 @@ static void *worker(void *arg)
     long i = 0;
 
     pthread_barrier_wait(&g_start_barrier);
-    const long long deadline = g_fairness_deadline_ns;
+    const long long fairness_deadline = g_fairness_deadline_ns;
 
     for (; i < g_cfg.iters_per_thread; i++) 
     {
         worker_iteration(ctx);
-        if (now_ns() > deadline) { i++; break; }
+        if (now_ns() > fairness_deadline) { i++; break; }
         local_counter++;
     }
 
@@ -73,13 +73,9 @@ benchmark_result_t run_benchmark(const sync_strategy_t *strategy,
     pthread_barrier_wait(&g_start_barrier);
     clock_gettime(CLOCK_MONOTONIC, &t_start);
 
-    struct timespec timeout;
-    clock_gettime(CLOCK_MONOTONIC, &timeout);
-    timeout.tv_sec += TIMEOUT_S; 
-    
     for (int i = 0; i < n; i++)
     {
-        pthread_clockjoin_np(threads[i], NULL, CLOCK_MONOTONIC, &timeout);
+        pthread_join(threads[i], NULL);
     }
     clock_gettime(CLOCK_MONOTONIC, &t_end);
 
