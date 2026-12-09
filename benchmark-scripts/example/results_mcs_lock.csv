@@ -1,0 +1,7 @@
+n,strategy,threads,cs_ns,elapsed_sec,ops_per_sec,fairness,correct
+1,mcs lock,2,100,1.0320,193805,0.9981,1
+2,mcs lock,2,100,1.0368,192898,0.9987,1
+3,mcs lock,2,100,1.0426,191828,0.9950,1
+1,mcs lock,12,100,1.0993,1091636,0.9803,1
+2,mcs lock,12,100,1.0465,1146681,0.9936,1
+3,mcs lock,12,100,1.0574,1134810,0.9890,1
